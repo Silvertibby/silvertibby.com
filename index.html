@@ -17,97 +17,81 @@
     justify-content: center;
     background:
       radial-gradient(ellipse at 50% 38%, #fffaf6 0%, transparent 52%),
-      radial-gradient(ellipse at 18% 86%, #f8d8e4 0%, transparent 46%),
-      radial-gradient(ellipse at 84% 10%, #e8def8 0%, transparent 42%),
-      linear-gradient(180deg, #f6eef8 0%, #eceaf6 58%, #e2e6f2 100%);
+      radial-gradient(ellipse at 18% 86%, #f3dce8 0%, transparent 46%),
+      radial-gradient(ellipse at 84% 10%, #e4def6 0%, transparent 42%),
+      linear-gradient(180deg, #f4eef8 0%, #e8eaf6 58%, #dce4f0 100%);
     overflow: hidden;
   }
   .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     width: min(96vw, 720px);
     padding: 3dvh 3vw 6dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
   }
-  .bob {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    animation: bob 3.6s ease-in-out infinite;
-  }
-  .cat {
-    width: min(78vw, 80dvh, 560px);
-    aspect-ratio: 1 / 1;
-    background-image: url("tabby.png");
-    background-repeat: no-repeat;
-    background-size: 500% 100%;
-    background-position: 0% 0;
+  canvas {
+    display: block;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    animation: idle 4.4s steps(1, end) infinite;
   }
   .shadow {
-    width: min(36vw, 38dvh, 250px);
+    width: 62%;
     height: clamp(10px, 2dvh, 16px);
-    margin-top: -6%;
+    margin-top: 2%;
     background: #8b8198;
     opacity: 0.32;
     border-radius: 50%;
-    animation: shadow 3.6s ease-in-out infinite;
     pointer-events: none;
-  }
-  .heart {
-    position: absolute;
-    width: 21px;
-    height: 21px;
-    background: url("heart.png") no-repeat center / 100% 100%;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    pointer-events: none;
-    opacity: 0;
-  }
-  .heart.h1 { left: 8%; top: 18%; animation: float-heart 4.4s ease-in-out 0.4s infinite; }
-  .heart.h2 { right: 10%; top: 12%; animation: float-heart 4.4s ease-in-out 2.1s infinite; }
-  .heart.h3 { left: 16%; top: 8%; animation: float-heart 4.4s ease-in-out 3.2s infinite; width: 14px; height: 14px; }
-  @keyframes idle {
-    0%, 30% { background-position: 0% 0; }
-    32%, 44% { background-position: 25% 0; }
-    46%, 60% { background-position: 0% 0; }
-    62%, 72% { background-position: 100% 0; }
-    74%, 80% { background-position: 0% 0; }
-    82%, 90% { background-position: 50% 0; }
-    92%, 100% { background-position: 75% 0; }
-  }
-  @keyframes bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  @keyframes shadow {
-    0%, 100% { transform: scale(1); opacity: 0.32; }
-    50% { transform: scale(0.88); opacity: 0.22; }
-  }
-  @keyframes float-heart {
-    0%, 12% { opacity: 0; transform: translateY(10px) scale(0.8); }
-    28%, 48% { opacity: 0.95; transform: translateY(-18px) scale(1); }
-    70%, 100% { opacity: 0; transform: translateY(-46px) scale(1.1); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cat, .shadow, .bob, .heart { animation: none; }
-    .heart { display: none; }
   }
 </style>
 </head>
 <body>
   <main class="stage">
-    <div class="bob">
-      <div class="cat" role="img" aria-label="a silver tabby cat"></div>
-      <div class="shadow" aria-hidden="true"></div>
-    </div>
-    <span class="heart h1" aria-hidden="true"></span>
-    <span class="heart h2" aria-hidden="true"></span>
-    <span class="heart h3" aria-hidden="true"></span>
+    <canvas id="cat" width="36" height="38" role="img" aria-label="a silver tabby cat"></canvas>
+    <div class="shadow" aria-hidden="true"></div>
   </main>
+  <script src="tabby.js"></script>
+  <script>
+    (function () {
+      const cv = document.getElementById('cat');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let scale = 1, t0 = performance.now(), running = true;
+
+      function fit() {
+        const dpr = devicePixelRatio || 1;
+        const room = Math.min(innerWidth * 0.78, innerHeight * 0.8, 560);
+        scale = Math.max(2, Math.floor(room * dpr / SilverTabby.H)) / dpr;
+        const cssW = SilverTabby.W * scale, cssH = SilverTabby.H * scale;
+        cv.style.width = cssW + 'px';
+        cv.style.height = cssH + 'px';
+        cv.width = Math.round(cssW * dpr);
+        cv.height = Math.round(cssH * dpr);
+        draw(reduce ? 0.4 : (performance.now() - t0) / 1000);
+      }
+
+      function draw(t) {
+        const ctx = cv.getContext('2d');
+        const dpr = devicePixelRatio || 1;
+        const s = scale * dpr;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.imageSmoothingEnabled = false;
+        ctx.setTransform(s, 0, 0, s, 0, 0);
+        SilverTabby.blit(ctx, SilverTabby.tabby(t), 0, 0);
+      }
+
+      function loop(now) {
+        if (!running) return;
+        draw((now - t0) / 1000);
+        requestAnimationFrame(loop);
+      }
+      window.freezeTabby = function (t) { running = false; draw(t); };
+
+      fit();
+      addEventListener('resize', fit);
+      if (!reduce) requestAnimationFrame(loop);
+    })();
+  </script>
 </body>
 </html>
