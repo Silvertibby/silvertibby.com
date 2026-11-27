@@ -17,9 +17,9 @@
     justify-content: center;
     background:
       radial-gradient(ellipse at 50% 38%, #fffaf6 0%, transparent 52%),
-      radial-gradient(ellipse at 20% 85%, #f3dce8 0%, transparent 45%),
-      radial-gradient(ellipse at 82% 12%, #e4def6 0%, transparent 42%),
-      linear-gradient(180deg, #f4eef8 0%, #e8eaf6 58%, #dce4f0 100%);
+      radial-gradient(ellipse at 18% 86%, #f8d8e4 0%, transparent 46%),
+      radial-gradient(ellipse at 84% 10%, #e8def8 0%, transparent 42%),
+      linear-gradient(180deg, #f6eef8 0%, #eceaf6 58%, #e2e6f2 100%);
     overflow: hidden;
   }
   .stage {
@@ -28,6 +28,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    position: relative;
+  }
+  .bob {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: bob 3.6s ease-in-out infinite;
   }
   .cat {
     width: min(78vw, 80dvh, 560px);
@@ -38,43 +46,68 @@
     background-position: 0% 0;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    animation: idle 4.2s steps(1, end) infinite;
+    animation: idle 4.4s steps(1, end) infinite;
   }
   .shadow {
-    width: min(42vw, 44dvh, 300px);
-    height: clamp(10px, 2.2dvh, 18px);
-    margin-top: -4%;
+    width: min(36vw, 38dvh, 250px);
+    height: clamp(10px, 2dvh, 16px);
+    margin-top: -6%;
     background: #8b8198;
-    opacity: 0.4;
+    opacity: 0.32;
     border-radius: 50%;
-    animation: shadow 4.2s steps(1, end) infinite;
+    animation: shadow 3.6s ease-in-out infinite;
     pointer-events: none;
   }
+  .heart {
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    background: url("heart.png") no-repeat center / 100% 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .heart.h1 { left: 8%; top: 18%; animation: float-heart 4.4s ease-in-out 0.4s infinite; }
+  .heart.h2 { right: 10%; top: 12%; animation: float-heart 4.4s ease-in-out 2.1s infinite; }
+  .heart.h3 { left: 16%; top: 8%; animation: float-heart 4.4s ease-in-out 3.2s infinite; width: 14px; height: 14px; }
   @keyframes idle {
-    0%, 32% { background-position: 0% 0; }
-    34%, 46% { background-position: 25% 0; }
-    48%, 62% { background-position: 0% 0; }
-    64%, 72% { background-position: 100% 0; }
+    0%, 30% { background-position: 0% 0; }
+    32%, 44% { background-position: 25% 0; }
+    46%, 60% { background-position: 0% 0; }
+    62%, 72% { background-position: 100% 0; }
     74%, 80% { background-position: 0% 0; }
-    82%, 88% { background-position: 50% 0; }
-    90%, 100% { background-position: 75% 0; }
+    82%, 90% { background-position: 50% 0; }
+    92%, 100% { background-position: 75% 0; }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
   }
   @keyframes shadow {
-    0%, 32% { transform: scale(1); opacity: 0.4; }
-    34%, 46% { transform: scale(0.94); opacity: 0.34; }
-    48%, 62% { transform: scale(1); opacity: 0.4; }
-    64%, 72% { transform: scale(0.9); opacity: 0.32; }
-    74%, 100% { transform: scale(1); opacity: 0.4; }
+    0%, 100% { transform: scale(1); opacity: 0.32; }
+    50% { transform: scale(0.88); opacity: 0.22; }
+  }
+  @keyframes float-heart {
+    0%, 12% { opacity: 0; transform: translateY(10px) scale(0.8); }
+    28%, 48% { opacity: 0.95; transform: translateY(-18px) scale(1); }
+    70%, 100% { opacity: 0; transform: translateY(-46px) scale(1.1); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .cat, .shadow { animation: none; }
+    .cat, .shadow, .bob, .heart { animation: none; }
+    .heart { display: none; }
   }
 </style>
 </head>
 <body>
   <main class="stage">
-    <div class="cat" role="img" aria-label="a silver tabby cat"></div>
-    <div class="shadow" aria-hidden="true"></div>
+    <div class="bob">
+      <div class="cat" role="img" aria-label="a silver tabby cat"></div>
+      <div class="shadow" aria-hidden="true"></div>
+    </div>
+    <span class="heart h1" aria-hidden="true"></span>
+    <span class="heart h2" aria-hidden="true"></span>
+    <span class="heart h3" aria-hidden="true"></span>
   </main>
 </body>
 </html>
