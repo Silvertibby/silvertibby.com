@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>silvertibby</title>
+<meta name="theme-color" content="#e8e4f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='10' fill='%23c9ccd4'/%3E%3Cpath d='M8 14 L10 4 L15 12 M24 14 L22 4 L17 12' fill='%23c9ccd4'/%3E%3Ccircle cx='12.5' cy='17' r='2' fill='%232a2a32'/%3E%3Ccircle cx='19.5' cy='17' r='2' fill='%232a2a32'/%3E%3Ccircle cx='16' cy='20.5' r='1.2' fill='%23e8a0a8'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Avenir Next", "Segoe UI", ui-rounded, system-ui, sans-serif;
+    background:
+      radial-gradient(ellipse at 50% 30%, #fffaf4 0%, transparent 55%),
+      linear-gradient(180deg, #efeaf6 0%, #e4e8f2 55%, #d7dce8 100%);
+    color: #3a3d48;
+    overflow: hidden;
+  }
+  .stage {
+    width: min(92vw, 640px);
+    padding: 4vh 4vw 6vh;
+    text-align: center;
+  }
+  svg.cat {
+    width: 100%;
+    height: auto;
+    max-height: 72dvh;
+    display: block;
+    margin: 0 auto;
+    overflow: visible;
+    filter: drop-shadow(0 18px 24px rgba(70, 74, 96, 0.18));
+  }
+  h1 {
+    margin: 1.6rem 0 0;
+    font-size: clamp(1.35rem, 5vw, 2.1rem);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: lowercase;
+    color: #4a4e5c;
+  }
+  .ear-l { transform-origin: 210px 118px; animation: ear 4.8s ease-in-out infinite; }
+  .ear-r { transform-origin: 390px 118px; animation: ear 4.8s ease-in-out 1.4s infinite; }
+  .tail { transform-origin: 430px 430px; animation: tail 3.6s ease-in-out infinite; }
+  .blink { animation: blink 6.2s ease-in-out infinite; }
+  @keyframes tail {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-9deg); }
+  }
+  @keyframes ear {
+    0%, 86%, 100% { transform: rotate(0deg); }
+    90% { transform: rotate(-7deg); }
+    93% { transform: rotate(3deg); }
+  }
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    94%, 96% { transform: scaleY(0.08); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ear-l, .ear-r, .tail, .blink { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <svg class="cat" viewBox="80 40 440 500" role="img" aria-labelledby="t">
+      <title id="t">a silver tabby cat</title>
+      <!-- tail -->
+      <g class="tail">
+        <path d="M430 430 C520 410, 545 330, 515 270 C500 240, 545 230, 555 260 C575 330, 540 430, 430 458" fill="#b7bac4" stroke="#8d919c" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M470 400 C510 370, 525 320, 508 286" fill="none" stroke="#8d919c" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+        <path d="M528 250 C538 268, 542 300, 530 328" fill="none" stroke="#8d919c" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+      </g>
+      <!-- haunches / body -->
+      <ellipse cx="300" cy="390" rx="132" ry="108" fill="#c5c8d0"/>
+      <ellipse cx="300" cy="410" rx="86" ry="74" fill="#ecebef"/>
+      <!-- back stripes -->
+      <path d="M210 340 C240 355, 250 390, 236 430" fill="none" stroke="#8d919c" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+      <path d="M248 328 C270 350, 276 390, 264 438" fill="none" stroke="#8d919c" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+      <path d="M352 328 C330 350, 324 390, 336 438" fill="none" stroke="#8d919c" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+      <path d="M390 340 C360 355, 350 390, 364 430" fill="none" stroke="#8d919c" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+      <!-- back paws -->
+      <ellipse cx="198" cy="478" rx="36" ry="22" fill="#c5c8d0"/>
+      <ellipse cx="402" cy="478" rx="36" ry="22" fill="#c5c8d0"/>
+      <ellipse cx="198" cy="482" rx="22" ry="12" fill="#ecebef"/>
+      <ellipse cx="402" cy="482" rx="22" ry="12" fill="#ecebef"/>
+      <!-- front paws -->
+      <ellipse cx="246" cy="488" rx="34" ry="24" fill="#c9ccd4"/>
+      <ellipse cx="354" cy="488" rx="34" ry="24" fill="#c9ccd4"/>
+      <ellipse cx="246" cy="494" rx="20" ry="12" fill="#f4f3f6"/>
+      <ellipse cx="354" cy="494" rx="20" ry="12" fill="#f4f3f6"/>
+      <!-- head -->
+      <g class="ear-l">
+        <path d="M168 210 L186 78 L262 168 Z" fill="#c5c8d0"/>
+        <path d="M186 190 L196 108 L242 164 Z" fill="#efb3ba"/>
+      </g>
+      <g class="ear-r">
+        <path d="M432 210 L414 78 L338 168 Z" fill="#c5c8d0"/>
+        <path d="M414 190 L404 108 L358 164 Z" fill="#efb3ba"/>
+      </g>
+      <circle cx="300" cy="230" r="126" fill="#c5c8d0"/>
+      <!-- cheeks / muzzle -->
+      <ellipse cx="300" cy="268" rx="78" ry="58" fill="#f3f2f5"/>
+      <ellipse cx="248" cy="248" rx="34" ry="28" fill="#dedfe5" opacity=".7"/>
+      <ellipse cx="352" cy="248" rx="34" ry="28" fill="#dedfe5" opacity=".7"/>
+      <!-- tabby M and forehead stripes -->
+      <path d="M300 118 L300 168" fill="none" stroke="#8d919c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M300 126 L248 168" fill="none" stroke="#8d919c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M300 126 L352 168" fill="none" stroke="#8d919c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M226 186 C244 176, 256 196, 244 210" fill="none" stroke="#8d919c" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+      <path d="M374 186 C356 176, 344 196, 356 210" fill="none" stroke="#8d919c" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+      <!-- eyes -->
+      <g class="blink" style="transform-origin: 300px 226px">
+        <ellipse cx="248" cy="226" rx="22" ry="26" fill="#2a2c34"/>
+        <ellipse cx="352" cy="226" rx="22" ry="26" fill="#2a2c34"/>
+        <ellipse cx="248" cy="226" rx="11" ry="15" fill="#c9a24a"/>
+        <ellipse cx="352" cy="226" rx="11" ry="15" fill="#c9a24a"/>
+        <ellipse cx="248" cy="226" rx="5.5" ry="8" fill="#1c1d22"/>
+        <ellipse cx="352" cy="226" rx="5.5" ry="8" fill="#1c1d22"/>
+        <circle cx="241" cy="216" r="5.5" fill="#fff"/>
+        <circle cx="345" cy="216" r="5.5" fill="#fff"/>
+        <circle cx="255" cy="230" r="2.2" fill="#fff" opacity=".8"/>
+        <circle cx="359" cy="230" r="2.2" fill="#fff" opacity=".8"/>
+      </g>
+      <!-- nose + mouth -->
+      <path d="M300 258 L288 274 Q300 282 312 274 Z" fill="#e89aa4"/>
+      <path d="M300 274 Q296 288 270 284" fill="none" stroke="#6a6d78" stroke-width="4" stroke-linecap="round"/>
+      <path d="M300 274 Q304 288 330 284" fill="none" stroke="#6a6d78" stroke-width="4" stroke-linecap="round"/>
+      <!-- whiskers -->
+      <path d="M214 268 C160 258, 128 248, 102 250" fill="none" stroke="#6a6d78" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+      <path d="M214 280 C154 280, 122 286, 96 298" fill="none" stroke="#6a6d78" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+      <path d="M386 268 C440 258, 472 248, 498 250" fill="none" stroke="#6a6d78" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+      <path d="M386 280 C446 280, 478 286, 504 298" fill="none" stroke="#6a6d78" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+    </svg>
+    <h1>silvertibby</h1>
+  </main>
+</body>
+</html>
